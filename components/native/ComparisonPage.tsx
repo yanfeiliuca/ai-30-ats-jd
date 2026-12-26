@@ -1,0 +1,45 @@
+import {Closing, Faq, Section} from '@/components/Layout';
+import {SiteHeader, SiteFooter} from '@/components/site/SiteChrome';
+import {chrome} from '@/lib/ui-strings';
+import type {NativeRouteProps} from './registry';
+import {rich} from './Notes';
+
+function paragraphs(copy: string) {
+  return copy.split('\n\n').map((text, i) => (
+    <p key={i}>{text.split(/(\*\*.+?\*\*|\n)/).map((part, j) =>
+      part === '\n' ? <br key={j}/> : part.startsWith('**') ? <strong key={j}>{part.slice(2,-2)}</strong> : part
+    )}</p>
+  ));
+}
+
+export default function ComparisonPage({content, config, route}: NativeRouteProps) {
+  const [inputs, gaps, refinement, letter, closing] = content.sections;
+  const keyword = config.routes.find(r => r.path === '/keyword-match/');
+  return <>
+    <SiteHeader config={config} route={route}/>
+    <main id="main" className="notes inner">
+      <Section title={content.h1} level={1} band>{paragraphs(content.heroText)}</Section>
+      <Section id={inputs.id} title={inputs.title}>
+        {paragraphs(inputs.body)}
+        <table><tbody>{inputs.items?.map(item => (
+          <tr key={item.title}><th scope="row">{item.title}</th><td>{item.body}</td></tr>
+        ))}</tbody></table>
+      </Section>
+      <Section id={gaps.id} title={gaps.title} band aside={<div>{gaps.items?.map(item => (
+        <p key={item.title}><strong>{item.title}</strong><br/>{item.body}</p>
+      ))}</div>}>
+        <p>{gaps.body}</p>
+        {keyword && <a className="ss-secondary" href={keyword.path}>{keyword.navLabel}</a>}
+      </Section>
+      <Section id={refinement.id} title={refinement.title} aside={<div>{refinement.items?.map(item => (
+        <div key={item.title}><h3>{item.title}</h3>{paragraphs(item.body)}</div>
+      ))}</div>}>
+        <p>{refinement.body}</p>
+      </Section>
+      <Section id={letter.id} title={letter.title} band>{paragraphs(letter.body)}</Section>
+      <Section title={chrome.faq}><Faq items={content.faq ?? []}/></Section>
+      <Closing id={closing.id} title={closing.title} action={rich(closing.body, 'ss-primary')}/>
+    </main>
+    <SiteFooter config={config}/>
+  </>;
+}

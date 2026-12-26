@@ -1,7 +1,7 @@
 import {Section,Closing,Faq,Points} from '@/components/Layout';
 import type {PageContent} from '@/lib/content';
 import {chrome} from '@/lib/ui-strings';
-export function rich(s:string){return s.split(/(\[[^\]]+\]\([^)]+\))/g).map((part,i)=>{const m=part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);return m?<a key={i} href={m[2]}>{m[1]}</a>:part})}
+export function rich(s:string, linkClass?:string){return s.split(/(\[[^\]]+\]\([^)]+\))/g).map((part,i)=>{const m=part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);return m?<a key={i} className={linkClass} href={m[2]}>{m[1]}</a>:part})}
 export function Notes({content,updated,home=false}:{content:PageContent;home?:boolean;updated?:string}){
  const closing=content.sections[content.sections.length-1];
  const action=<a className="ss-primary" href="#tool">{home?'粘贴职位描述和个人经历':content.ctas[0].label}</a>;
@@ -30,6 +30,7 @@ export function Notes({content,updated,home=false}:{content:PageContent;home?:bo
    {content.faq?.length ? (
     <Section title={chrome.faq}>
      <Faq items={content.faq.map(f=>({...f,answer:rich(f.answer)}))}/>
+     <a className="ss-secondary" href="/vs-chatgpt/">与 ChatGPT 对比</a>
     </Section>
    ) : null}
    <Closing id={closing.id} title={closing.title} line={rich(closing.body)} action={action}/>

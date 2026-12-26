@@ -238,6 +238,17 @@
       "copyContractRef": "copy:a6db1c4080202fe7d18bbba7ab6f5ce2125958a903868dbfa1d6c741c8b4d7fb",
       "verdict": "not_applicable",
       "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/vs-chatgpt/",
+      "contentKey": "vs-chatgpt",
+      "role": "compare",
+      "title": "求职信生成器和 ChatGPT 怎么选？同一份材料对比",
+      "description": "用同一份运营实习生职位描述和匿名校园活动经历，对比求职信生成器与 ChatGPT 的两种写法：直接生成初稿并核对缺失关键词，或通过对话逐轮调整语气。附岗位要求与经历对照、可参考的求职信正文和可复制提示词，帮你分清哪些词有证据可以补、哪些技能不能编造。示例为编辑示范，不是产品实测。",
+      "index": true,
+      "navLabel": "与 ChatGPT 对比",
+      "lastModified": "2026-12-26",
+      "canonical": "/vs-chatgpt/"
     }
   ],
   "nav": [
@@ -762,6 +773,10 @@
         {
           "label": "关键词匹配",
           "href": "/keyword-match/"
+        },
+        {
+          "label": "与 ChatGPT 对比",
+          "href": "/vs-chatgpt/"
         }
       ]
     },

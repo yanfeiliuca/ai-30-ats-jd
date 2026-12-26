@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect } from "react";
+import siteConfig from "../lib/site-config.json";
+
+type Tags = {
+  ga4?: string;
+  gtm?: string;
+  clarity?: string;
+  cloudflare?: string;
+  plausible?: { src: string; domain: string };
+};
+
+type Queue = ((...args: unknown[]) => void) & { q?: IArguments[] };
+
+export function Analytics() {
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+    const tags = (siteConfig as { analyticsTags?: Tags }).analyticsTags;
+    if (!tags) return;
+    const { ga4, gtm, clarity, cloudflare, plausible } = tags;
+    const w = window as Window & typeof globalThis & {
+      dataLayer: unknown[];
+      gtag: Queue;
+      clarity: Queue;
+    };
+
+    function load(src: string, bootstrap?: () => void, attributes: Record<string, string> = {}) {
+      if (Array.from(document.scripts).some(script => script.src === src)) return;
+      bootstrap?.();
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = src;
+      for (const [name, value] of Object.entries(attributes)) script.setAttribute(name, value);
+      document.head.appendChild(script);
+    }
+
+    if (ga4) load(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`, () => {
+      w.dataLayer ||= [];
+      w.gtag ||= function () { w.dataLayer.push(arguments); };
+      w.gtag("js", new Date());
+      w.gtag("config", ga4);
+    });
+    if (gtm) load(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`, () => {
+      w.dataLayer ||= [];
+      w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    });
+    if (clarity) load(`https://www.clarity.ms/tag/${encodeURIComponent(clarity)}`, () => {
+      w.clarity ||= function () { (w.clarity.q ||= []).push(arguments); };
+    });
+    if (cloudflare) load("https://static.cloudflareinsights.com/beacon.min.js", undefined, {
+      "data-cf-beacon": JSON.stringify({ token: cloudflare }),
+    });
+    if (plausible?.domain) {
+      try {
+        const url = new URL(plausible.src);
+        if (url.protocol === "https:") load(url.href, undefined, { "data-domain": plausible.domain });
+      } catch { /* Ignore invalid optional URLs. */ }
+    }
+  }, []);
+  return null;
+}

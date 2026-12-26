@@ -1,0 +1,16 @@
+{
+  "name": "求职信生成器",
+  "short_name": "求职信生成器",
+  "description": "粘贴职位描述和个人经历，在浏览器里查出简历缺失的关键词并生成可编辑的求职信，每个工具每天免费使用5次。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2faf8",
+  "theme_color": "#f2faf8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

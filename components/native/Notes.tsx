@@ -1,0 +1,5 @@
+import {Section,Closing,Faq} from '@/components/Layout';
+import type {PageContent} from '@/lib/content';
+import {chrome} from '@/lib/ui-strings';
+export function rich(s:string){return s.split(/(\[[^\]]+\]\([^)]+\))/g).map((part,i)=>{const m=part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);return m?<a key={i} href={m[2]}>{m[1]}</a>:part})}
+export function Notes({content}:{content:PageContent}){return <div className="notes">{content.sections.map((s,i)=>i===content.sections.length-1?<div key={s.id}>{content.faq?.length?<Section title={chrome.faq}><Faq items={content.faq.map(f=>({...f,answer:rich(f.answer)}))}/></Section>:null}<Closing title={s.title} line={rich(s.body)} action={<a className="ss-primary" href="#tool">{content.ctas[0].label}</a>}/></div>:<Section key={s.id} id={s.id} title={s.title} band={i%2===1}><p>{rich(s.body)}</p>{s.steps?.length?<ol>{s.steps.map((a,j)=><li key={j}>{rich(String(a))}</li>)}</ol>:null}{s.items?.length?<ul>{s.items.map((a,j)=><li key={j}>{rich(String(a))}</li>)}</ul>:null}</Section>)}</div>}

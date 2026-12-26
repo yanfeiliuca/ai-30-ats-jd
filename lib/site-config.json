@@ -1,0 +1,812 @@
+{
+  "title": "求职信生成器",
+  "description": "粘贴职位描述和个人经历，在浏览器里查出简历缺失的关键词并生成可编辑的求职信，每个工具每天免费使用5次。",
+  "brandName": "求职信生成器",
+  "domain": "ai-30-ats-jd.shipsite-preview.dev",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "求职信生成器：粘贴职位描述，免费生成贴合岗位的求职信",
+      "description": "粘贴职位描述和你的经历，在自己的设备上免费生成可编辑的中文求职信，并查出简历缺哪些关键词。免注册，先试再决定。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "求职信生成器",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9a559f213cf0beb6b97e846a2899c4746b531b6b802593294a232cbcd16d8e5b",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:7a7ef2a9416da0b5b54fb1a0c543e83b12f5ee0eca070fd8d6531c5523cd3f53",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/keyword-match/",
+      "contentKey": "keyword-match",
+      "title": "简历关键词匹配：免费查缺失关键词｜求职信生成器",
+      "description": "粘贴职位描述和你的经历，在浏览器里免费做简历关键词匹配：列出缺失的关键词、缺失原因，以及简历里可以补写的句子。无需登录。",
+      "index": true,
+      "canonical": "/keyword-match/",
+      "navLabel": "关键词匹配",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/keyword-match/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "77bd2e9f5d29f48a6bb052857930627af8b5dbd1d198f1b0f876ec46f172b9fc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:fc4f8776bf73a9c9fbf9d52128b942cad94acdf6e5c263d99b2b26feea0c9453",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "求职信生成器价格：免费额度与会员方案",
+      "description": "求职信生成器在你的设备上免费使用，无需登录。需要云端更强模型时，Plus 每月 $6.99、Pro 每月 $12.99，年付更省。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "价格",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "3fb4e0878ea864a8f42f1dacaa8609b7fb430af30e429fa6623165e0f083a507",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:6d9b1ceff90d84a03fbd52739e8d807f445d540ac4cf86dff0ecb852e38929dc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系我们｜求职信生成器",
+      "description": "通过联系页的表单给求职信生成器留言：反馈结果问题、功能建议、会员与账单问题或隐私删除请求。",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "联系我们",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6890fb17b446bff88b4dc9f43c926e1adeaff7cad4ecd9088134288327e8e57d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:1ab7212aaeb26de8369e60399766bbe49e9a06b6ba575d29ab12e1b21c414905",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "隐私政策｜求职信生成器",
+      "description": "求职信生成器的隐私政策：免费结果在你的设备上生成不上传，云端生成会把输入发送到服务器。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3477bbbd2c4181b869c9075817c277f256e551d5c3360ec24c0c40fad3e77577",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "服务条款｜求职信生成器",
+      "description": "求职信生成器的服务条款：使用范围、会员方案、生成内容的责任，以及本站为独立站点、与任何招聘平台无关。",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "服务条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a4856424bd862e5500d42a0f069165d559947a4d455630ad3ed1b03f4aaf6c0e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "求职信生成器 Cookie 政策：我们用哪些 Cookie",
+      "description": "说明求职信生成器在线生成时用到的 Cookie 与本地存储：只用于登录、付款和保持页面可用，以及如何在浏览器里清除。",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "求职信生成器 Cookie 政策：我们用哪些 Cookie",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1d7a13b6317506372825a292e1c1fc2af089481fd41b0c2ceef5e055f716c1b7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "求职信生成器退款政策：订阅取消与退款申请",
+      "description": "求职信生成器的退款与取消说明：免费使用不收费，Plus 与 Pro 订阅如何取消，以及如何通过联系表单提出退款申请。",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "求职信生成器退款政策：订阅取消与退款申请",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a6db1c4080202fe7d18bbba7ab6f5ce2125958a903868dbfa1d6c741c8b4d7fb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    }
+  ],
+  "nav": [
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    },
+    {
+      "label": "关键词匹配",
+      "href": "/keyword-match/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f2faf8",
+    "surface": "#a4ebd7",
+    "text": "#092f2b",
+    "accent": "#005b49",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "radiusFamily": "对读面18，输入和按钮9",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.32,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f2faf8",
+      "surface": "#a4ebd7",
+      "text": "#092f2b",
+      "accent": "#005b49",
+      "secondary": "#48746a",
+      "gradient": {
+        "angle": 165,
+        "from": "#d5e7e3",
+        "to": "#a9cac4"
+      },
+      "font": "'Noto Sans SC', sans-serif",
+      "headingFont": "'Noto Serif SC', serif"
+    },
+    "variantDefaults": {
+      "tool": "以真实输入驱动各状态，不照搬静态稿空框。套件双字段行，桌面八行、窄屏三行，标题用紧凑标题级，手机菜单用套件抽屉。就绪后启"
+    },
+    "aestheticDirection": "对读成信",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "缺的词该补在哪一句？",
+      "lede": "对照职位描述看缺口，拿到一封能改的中文求职信。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "variant": "水绿对读面，白色双稿收短后让出荧光缺词批注和可编辑信",
+          "capability": "letter"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "gap-list"
+            },
+            {
+              "type": "media",
+              "source": "letter-shape"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "why-here"
+        },
+        {
+          "type": "prose",
+          "source": "about"
+        },
+        {
+          "type": "prose",
+          "source": "limits"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/keyword-match/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "capability": "match"
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "prose",
+            "source": "result-items"
+          },
+          {
+            "type": "prose",
+            "source": "after-the-list"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "留言表单 data-shipsite-contact"
+          },
+          {
+            "type": "prose",
+            "source": "topics"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "水绿对读面，白色双稿收短后让出荧光缺词批注和可编辑信",
+            "capability": "letter"
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "gap-list"
+              },
+              {
+                "type": "media",
+                "source": "letter-shape"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "why-here"
+          },
+          {
+            "type": "prose",
+            "source": "about"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "match",
+      "title": "关键词匹配",
+      "jtbd": "读取访客粘贴的职位描述和个人经历，在浏览器内抽取职位描述关键词，列出简历中缺失的关键词，并逐条说明缺失原因和简历里可补的句子。",
+      "inputs": [
+        {
+          "id": "jd",
+          "kind": "text",
+          "label": "职位描述",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "招聘要求纯文本约500字"
+          }
+        },
+        {
+          "id": "cv",
+          "kind": "text",
+          "label": "个人经历",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "简历纯文本约800字"
+          }
+        }
+      ],
+      "output": {
+        "label": "缺口清单",
+        "description": "按原文抽技能与高频职责，忽略英文大小写，逐个缺词显示缺失原因、要求位置和可补的句子，未证实须条件式。"
+      },
+      "acceptance": [
+        {
+          "id": "missing",
+          "given": {
+            "jd": "数据专员，任职要求：熟练使用 SQL，能用 SQL 做周报。",
+            "cv": "负责整理订单并用电子表格做周报。"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "SQL"
+            },
+            {
+              "kind": "contains",
+              "value": "任职要求"
+            },
+            {
+              "kind": "contains",
+              "value": "可补"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "本站脚本本机分析，不上传。"
+    },
+    {
+      "id": "letter",
+      "title": "生成我的求职信",
+      "jtbd": "根据访客粘贴的职位描述和个人经历，生成一封可编辑的中文求职信，免费档在访客设备上生成，付费档经云端生成，结果可复制或下载。",
+      "inputs": [
+        {
+          "id": "jd",
+          "kind": "text",
+          "label": "职位描述",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "岗位职责与要求纯文本约500字"
+          }
+        },
+        {
+          "id": "cv",
+          "kind": "text",
+          "label": "个人经历",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "多段项目经历纯文本约800字"
+          }
+        }
+      ],
+      "output": {
+        "label": "求职信",
+        "description": "先运行同一缺口算法，再按岗位相关度抽取经历，重组成给招聘方的中文信，含岗位、原始成果及面试意愿，不新增事实。可编辑、复制和下载 .txt。本机抽取式写作无需模型下载，付费经服务端验权后生成。"
+      },
+      "acceptance": [
+        {
+          "id": "editor",
+          "given": {
+            "jd": "招聘内容编辑，负责专栏采访与撰稿。",
+            "cv": "校报实习期间完成了18篇专栏采访稿。"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "内容编辑"
+            },
+            {
+              "kind": "contains",
+              "value": "18"
+            },
+            {
+              "kind": "contains",
+              "value": "采访"
+            },
+            {
+              "kind": "not-contains",
+              "value": "主编"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "免费验收使用本站本机脚本，不发送文本；仅付费云端生成事前说明将输入发送到本站服务器，由站长配置的文字服务处理。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "读取访客粘贴的职位描述和个人经历，在浏览器内抽取职位描述关键词，列出简历中缺失的关键词，并逐条说明缺失原因和简历里可补的句子。",
+      "根据访客粘贴的职位描述和个人经历，生成一封可编辑的中文求职信，免费档在访客设备上生成，付费档经云端生成，结果可复制或下载。"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "a9c60102aa77874c2ffac02a2aa599937cbd3b27acb5d60db9a212dd93651a4b",
+  "assetPlan": [],
+  "recipeCss": ":root{--background:#f2faf8;--surface:#a4ebd7;--surface-alt:#ffffff;--text:#092f2b;--accent:#005b49;--on-accent:#ffffff;--line:#48746a;--radius:18px}body{background:var(--background);color:var(--text);font-family:'Noto Sans SC',sans-serif;line-height:1.8;overflow-wrap:anywhere}h1,h2{font-family:'Noto Serif SC',serif;font-weight:700;text-wrap:balance}.ss-tool{background:var(--surface);border-radius:var(--radius)}textarea,input,select,.ss-secondary{appearance:none;background:white;color:var(--text);border:2px solid var(--line);border-radius:9px;font:inherit;box-sizing:border-box}textarea:hover,input:hover,select:hover,textarea:active{border-color:var(--text)}:focus-visible{outline:3px solid #092f2b;outline-offset:3px}.ss-primary{background:var(--accent);color:white;border-radius:9px}.ss-primary:hover{background:#004439}.ss-secondary:hover{background:#cff8eb;border-color:#005b49}.ss-primary:active,.ss-secondary:active{background:#002f27;color:white;transform:translateY(2px)}.ss-primary[aria-disabled=true],button:disabled{background:#78c5b2;color:#092f2b;border:2px solid #48746a}a{color:var(--accent);text-underline-offset:.2em}mark{background:#a4ebd7;color:var(--text)}progress{appearance:none;border:0;background:white;color:#005b49;border-radius:9px}progress::-webkit-progress-bar{background:white}progress::-webkit-progress-value{background:#005b49}progress::-moz-progress-bar{background:#005b49}[role=alert]{color:#711232}[data-state=success] [role=region]{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){[data-state=success] [role=region]{animation:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "match",
+      "letter"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "求职工具",
+      "links": [
+        {
+          "label": "求职信生成器",
+          "href": "/"
+        },
+        {
+          "label": "关键词匹配",
+          "href": "/keyword-match/"
+        }
+      ]
+    },
+    {
+      "title": "会员与帮助",
+      "links": [
+        {
+          "label": "价格",
+          "href": "/pricing/"
+        },
+        {
+          "label": "联系我们",
+          "href": "/contact/"
+        },
+        {
+          "label": "退款政策",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "使用与数据",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "服务条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie 政策",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "本站独立运营，与招聘平台无隶属关系。投递前请核对信中经历。"
+}

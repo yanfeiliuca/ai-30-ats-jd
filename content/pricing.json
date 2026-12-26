@@ -8,38 +8,6 @@
       "label": "先免费写一封求职信",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "开通 Plus 月付",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
-    },
-    {
-      "label": "开通 Plus 年付",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus_yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "开通 Pro 月付",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "开通 Pro 年付",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly",
-      "provider": "stripe"
     }
   ],
   "sections": [
@@ -86,15 +54,6 @@
           },
           {
             "cells": [
-              "每月云端生成",
-              "无云端生成",
-              "150 次",
-              "400 次"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
               "缺失关键词检查",
               "包含",
               "包含",
@@ -108,15 +67,6 @@
               "$0",
               "$6.99",
               "$12.99"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "年付价格",
-              "无",
-              "$69",
-              "$129"
             ],
             "status": "working"
           }

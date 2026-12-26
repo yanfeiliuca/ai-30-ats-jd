@@ -53,11 +53,13 @@ export default function Desk({id,d}:{id:'match'|'letter';d:Labels}){
  {result&&<div className="answer" ref={out} data-tool-output={id} data-state="result">
  {stored&&<button type="button" className="quiet" onClick={restore}>{d.undo}</button>}
  {(result.jd!==jd||result.cv!==cv)&&<p>{d.stale}</p>}
- {letter?<><div className="actions"><label htmlFor="letterText">{d.edit}</label><button type="button" disabled={!result.text.trim()} className="ss-secondary" onClick={copy}>{d.copy}</button><button type="button" disabled={!result.text.trim()} className="ss-secondary" onClick={save}>{d.save}</button></div>
- <textarea id="letterText" value={result.text} rows={9} onChange={e=>{setResult({...result,text:e.target.value});notify('')}}/><span role="status">{notice}</span></>:<Gaps terms={result.terms} d={d}/>}
+ {letter?<><div className="actions"><strong id="letterLabel">{d.edit}</strong><button type="button" disabled={!result.text.trim()} className="ss-secondary" onClick={copy}>{d.copy}</button><button type="button" disabled={!result.text.trim()} className="ss-secondary" onClick={save}>{d.save}</button></div>
+ <div id="letterText" role="textbox" aria-labelledby="letterLabel" aria-multiline="true" contentEditable="plaintext-only"
+ ref={node=>{if(node && node.innerText!==result.text) node.textContent=result.text}}
+ onInput={e=>{setResult({...result,text:e.currentTarget.innerText});notify('')}}/><span role="status">{notice}</span></>:<Gaps terms={result.terms} d={d}/>}
  {!stored&&<div className="extras"><button type="button" className="quiet" onClick={()=>{setJd('');setCv('');notify('');validate('');setResult(null);change('idle');first.current?.focus()}}>{d.reset}</button><a href="/contact/">{d.feedback}</a></div>}
  </div>}
  </ToolFrame></div>
- {!stored&&<section className="demo" data-shipsite-sample="true"><div><h2>{d.sample}</h2><p>{d.demoJd}</p><p>{d.demoCv}</p><button type="button" disabled={busy} className="quiet" onClick={restore}>{d.try}</button></div><div className="sheet"><h3>{letter?d.demoLetter:d.matchSample}</h3>{letter?<p>{sample.text}</p>:<Gaps terms={sample.terms} d={d}/>}</div></section>}
+ {!stored&&<section className="demo" data-shipsite-sample="true"><div><h2>{d.sample}</h2><p>{d.demoJd}</p>{!letter&&<p>{d.demoCv}</p>}<button type="button" disabled={busy} className="quiet" onClick={restore}>{d.try}</button></div><div className="sheet"><h3>{letter?d.demoLetter:d.matchSample}</h3>{letter?<p>{sample.text}</p>:<Gaps terms={sample.terms} d={d}/>}</div></section>}
  </>
 }

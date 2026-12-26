@@ -13,7 +13,10 @@ export function Notes({content,updated,home=false}:{content:PageContent;home?:bo
      <Section key={s.id} id={s.id} title={s.title} band={i%2===1}>
       <p>{rich(s.body)}</p>
       {s.id==='about' && updated && <small>最后更新：<time dateTime={updated}>{updated}</time></small>}
-      {home ? <Points ordered={!!s.steps?.length} items={points}/> : entries.length ? (
+      {home && s.id==='gap-list' && <a href={content.ctas[1].href}>{content.ctas[1].label}</a>}
+      {home && !s.steps?.length ? (
+       <Faq items={points.map(({title,text})=>({question:title,answer:text}))}/>
+      ) : home ? <Points ordered items={points}/> : entries.length ? (
        <List>{points.map((a,j)=><li key={j}><strong>{a.title}</strong><p>{a.text}</p></li>)}</List>
       ) : null}
      </Section>

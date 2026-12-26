@@ -1,0 +1,160 @@
+{
+  "title": "求职信生成器价格：免费额度与会员方案",
+  "description": "求职信生成器在你的设备上免费使用，无需登录。需要云端更强模型时，Plus 每月 $6.99、Pro 每月 $12.99，年付更省。",
+  "h1": "求职信生成器价格：免费与会员",
+  "heroText": "想先试再决定的求职者可以直接免费用；投递量大、想让云端模型润色每一封信的人，再看会员。",
+  "ctas": [
+    {
+      "label": "先免费写一封求职信",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "开通 Plus 月付",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
+    },
+    {
+      "label": "开通 Plus 年付",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plus_yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "开通 Pro 月付",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "开通 Pro 年付",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro_yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "选择方案",
+      "body": "免费版在你的设备上运行；会员把生成交给更强的云端模型。",
+      "items": [
+        {
+          "title": "免费 · 适合先试用的求职者",
+          "body": "$0。在你自己的设备上生成求职信并找出简历缺失关键词，无需登录，不计次数。"
+        },
+        {
+          "title": "Plus · 适合每月投递十几个岗位的人",
+          "body": "$6.99/月。更强的云端模型帮你写出更贴合岗位的信，每月 150 次云端生成。年付 $69/年，折合 $5.75/月，比月付省 18%。"
+        },
+        {
+          "title": "Pro · 适合集中海投、按岗位改写的人",
+          "body": "$12.99/月。每月 400 次云端生成，适合每个岗位都单独生成一封信。年付 $129/年，折合 $10.75/月，比月付省 17%。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "方案对比",
+      "body": "下面几项差别决定你该选哪个方案。",
+      "table": {
+        "caption": "免费、Plus 与 Pro 的差别",
+        "columns": [
+          "项目",
+          "免费",
+          "Plus",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "生成位置",
+              "你的设备",
+              "云端更强模型",
+              "云端更强模型"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "每月云端生成",
+              "无云端生成",
+              "150 次",
+              "400 次"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "缺失关键词检查",
+              "包含",
+              "包含",
+              "包含"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "月付价格",
+              "$0",
+              "$6.99",
+              "$12.99"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "年付价格",
+              "无",
+              "$69",
+              "$129"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "付费常见问题",
+      "body": "关于扣费、取消与免费额度的回答。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "免费额度是多少？",
+      "answer": "免费版在你的设备上运行，不需要登录，也不计次数。云端生成不提供免费试用，只在 Plus 和 Pro 中提供。"
+    },
+    {
+      "question": "云端生成会上传我的内容吗？",
+      "answer": "免费结果在你自己的设备上生成；每次云端生成会把你的输入发送到站点服务器。"
+    },
+    {
+      "question": "可以随时取消吗？",
+      "answer": "可以。取消后本付费周期内仍可使用已购额度，到期不再续费。细则见[退款政策](/refund/)。"
+    },
+    {
+      "question": "月度额度用完怎么办？",
+      "answer": "本月云端生成用完后，可以升级到 Pro，或回到免费的设备端生成；额度在下个计费周期重置。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "求职信生成器价格"
+      }
+    ]
+  }
+}

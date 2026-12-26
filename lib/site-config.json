@@ -728,14 +728,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -808,5 +800,13 @@
       ]
     }
   ],
-  "footerNote": "本站独立运营，与招聘平台无隶属关系。投递前请核对信中经历。"
+  "footerNote": "本站独立运营，与招聘平台无隶属关系。投递前请核对信中经历。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }

@@ -44,10 +44,10 @@ export default function Desk({id,d}:{id:'match'|'letter';d:Labels}){
  <textarea id={key} ref={job?first:second} name={key} data-tool-input={key} readOnly={busy} rows={8} placeholder={job?d.jdHint:d.cvHint} value={value} aria-invalid={invalid===key} onChange={e=>{(job?setJd:setCv)(e.target.value);validate('');notify('');change('idle')}}/>
  {invalid===key&&<span role="alert">{d.check}</span>}</Field>
  }
- return <><div data-tool={id} data-capability={id} data-shipsite-sample={stored?'true':undefined} className={result?'answered':''}>
+ return <><div data-tool={id} data-capability={id} data-operation="tool-spec" data-state={stored?'idle':state} data-error={state==='error'?'processing':undefined} data-shipsite-sample={stored?'true':undefined} className={result?'answered':''}>
  <ToolFrame id="tool" label={verb} state={stored?'idle':state} error="processing" className="desk">
  <Fields columns={2}>{field('jd')}{field('cv')}</Fields>
- <PrimaryAction data-tool-run={id} aria-disabled={!ready||busy} aria-busy={busy} onClick={run}>{busy?d.wait:ready?verb:missing}</PrimaryAction>
+ <PrimaryAction data-jtbd-action={id} data-tool-run={id} aria-disabled={!ready||busy} aria-busy={busy} onClick={run}>{busy?d.wait:ready?verb:missing}</PrimaryAction>
  {state==='error'&&<p role="alert">{d.error}</p>}
  {!result&&<small className="hint">{d.privacy}</small>}
  {result&&<div className="answer" ref={out} data-tool-output={id} data-state="result">

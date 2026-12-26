@@ -66,3 +66,4 @@ export const desk={
  sample:'求职示例',try:'试用这组示例',undo:'恢复原来的内容',demoJd:'招聘数据分析师，负责用户增长分析，要求熟练使用 SQL 和 Tableau 制作周报。',demoCv:'使用 SQL 汇总了 12 个渠道的注册数据，把用户增长周报的整理时间从半天缩短到 1 小时。',reset:'清空重写',check:'请填写此项',stale:'输入已更改，以下仍是上一次的结果。',error:'未能处理文本，请检查输入并重试。',file:'求职信.txt',matchSample:'示例缺口',demoLetter:'示例求职信',title:'求职信',feedback:'反馈使用体验',faq:'常见问题',
 };
 export const chrome={skip:'跳到主要内容',menu:'菜单',credit:'由 ShipSite 构建',faq:'常见问题',account:{signIn:'登录',pending:'正在连接',signOut:'退出登录',pricing:'查看价格',manage:'管理订阅',retry:'重试',unavailable:'登录暂不可用',account:'我的账户',loading:'正在检查',free:'免费版'}};
+export const inner={email:'回复邮箱',message:'留言内容',hint:'请先隐去姓名、电话等个人信息。',send:'提交留言',pending:'正在提交…',done:'留言已保存，我们会通过邮箱回复。',invalid:'请填写有效的回复邮箱和留言。',failed:'留言未保存，请检查网络后重试。',index:'本页内容',soon:'会员暂未开放',checked:'核对日期：',per:'/月'};

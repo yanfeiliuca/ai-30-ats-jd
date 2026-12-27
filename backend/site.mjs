@@ -31,6 +31,7 @@ export async function siteApi(request, env) {
       if (typeof name!=='string'||!/^[a-z][a-z0-9_]{1,39}$/.test(name)||/^(trial_task|paid_task|purchase|refund|checkout_started|checkout_completed|checkout_expired|payment_failed)$/.test(name)) return reply(400);
       if (request.headers.get('DNT')==='1'||request.headers.get('Sec-GPC')==='1') return reply();
       const props={};
+      if (name==='page_view' && data.props?.entrance===true) props.entrance=true;
       for (const [k,v] of Object.entries(data.props||{})) {
         if (!/^(tool|tool_id|capability|operation|retry|reason|error|format|duration|probe|site_version_id|plan|offer|moment|variant|experiment|product|where|source|referrer|ref|action|utm_source|utm_campaign|utm_medium|utm_content)$/.test(k)) continue;
         if (typeof v==='boolean'||typeof v==='number'||(typeof v==='string' && /^[\w.: /-]{1,100}$/.test(v))) props[k]=v;

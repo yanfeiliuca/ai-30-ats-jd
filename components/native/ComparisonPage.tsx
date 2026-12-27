@@ -21,9 +21,9 @@ export default function ComparisonPage({content, config, route}: NativeRouteProp
       <Section title={content.h1} level={1} band>{paragraphs(content.heroText)}</Section>
       <Section id={inputs.id} title={inputs.title}>
         {paragraphs(inputs.body)}
-        <table><tbody>{inputs.items?.map(item => (
-          <tr key={item.title}><th scope="row">{item.title}</th><td>{item.body}</td></tr>
-        ))}</tbody></table>
+        <dl className="ss-flow">{inputs.items?.map(item => (
+          <div key={item.title}><dt><strong>{item.title}</strong></dt><dd>{rich(item.body)}</dd></div>
+        ))}</dl>
       </Section>
       <Section id={gaps.id} title={gaps.title} band aside={<div>{gaps.items?.map(item => (
         <p key={item.title}><strong>{item.title}</strong><br/>{item.body}</p>

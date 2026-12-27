@@ -816,6 +816,7 @@
     }
   ],
   "footerNote": "本站独立运营，与招聘平台无隶属关系。投递前请核对信中经历。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -824,7 +825,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-TGYE0M2E0B"
   },

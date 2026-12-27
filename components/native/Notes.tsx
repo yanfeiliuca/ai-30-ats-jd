@@ -12,7 +12,7 @@ export function Notes({content,updated,home=false}:{content:PageContent;home?:bo
     return (
      <Section key={s.id} id={s.id} title={s.title} band={i%2===1}>
       <p>{rich(s.body)}</p>
-      {s.id==='about' && updated && <small>最后更新：<time dateTime={updated}>{updated}</time></small>}
+      {s.id===(home?'about':'how-it-works') && updated && <small>最后更新：<time dateTime={updated}>{updated}</time></small>}
       {home && s.id==='gap-list' && <a href={content.ctas[1].href}>{content.ctas[1].label}</a>}
       {home && !s.steps?.length ? (
        <Faq items={points.map(({title,text})=>({question:title,answer:text}))}/>

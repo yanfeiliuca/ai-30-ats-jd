@@ -1,4 +1,4 @@
-import {Section,Closing,Faq,Points} from '@/components/Layout';
+import {Section,Closing,Faq} from '@/components/Layout';
 import type {PageContent} from '@/lib/content';
 import {chrome} from '@/lib/ui-strings';
 export function rich(s:string, linkClass?:string){return s.split(/(\[[^\]]+\]\([^)]+\))/g).map((part,i)=>{const m=part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);return m?<a key={i} className={linkClass} href={m[2]}>{m[1]}</a>:part})}
@@ -14,9 +14,19 @@ export function Notes({content,updated,home=false}:{content:PageContent;home?:bo
       <p>{rich(s.body)}</p>
       {s.id===(home?'about':'how-it-works') && updated && <small>最后更新：<time dateTime={updated}>{updated}</time></small>}
       {home && s.id==='gap-list' && <a href={content.ctas[1].href}>{content.ctas[1].label}</a>}
-      {home && !s.steps?.length ? (
+      {home && s.id==='letter-shape' && <figure className="ss-figure">
+       <img src="/images/paragraphs.png" width="480" height="110" alt="开头和结尾短，中间经历展开较长"/>
+      </figure>}
+      {home && (s.steps?.length || s.id==='limits') ? (
+       <div className="ss-scroll"><table aria-label={s.title}><tbody>
+        {points.map((point,j)=><tr key={j}>
+         <th scope="row">{s.steps?.length ? `${j+1}. ` : null}{point.title}</th>
+         <td>{point.text}</td>
+        </tr>)}
+       </tbody></table></div>
+      ) : home ? (
        <Faq items={points.map(({title,text})=>({question:title,answer:text}))}/>
-      ) : home ? <Points ordered items={points}/> : entries.length ? (
+      ) : entries.length ? (
        <List>{points.map((a,j)=><li key={j}><strong>{a.title}</strong><p>{a.text}</p></li>)}</List>
       ) : null}
      </Section>

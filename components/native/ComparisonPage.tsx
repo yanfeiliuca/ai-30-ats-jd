@@ -18,7 +18,8 @@ export default function ComparisonPage({content, config, route}: NativeRouteProp
   return <>
     <SiteHeader config={config} route={route}/>
     <main id="main" className="notes inner">
-      <Section title={content.h1} level={1} band>{paragraphs(content.heroText)}</Section>
+      <Section title={content.h1} level={1} band>{paragraphs(content.heroText)}
+        <small>最后更新：<time dateTime={route.lastModified}>{route.lastModified}</time></small></Section>
       <Section id={inputs.id} title={inputs.title}>
         {paragraphs(inputs.body)}
         <dl className="ss-flow">{inputs.items?.map(item => (

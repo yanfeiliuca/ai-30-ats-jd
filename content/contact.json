@@ -8,6 +8,11 @@
       "label": "回到求职信生成器",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "关于本站",
+      "href": "/about-cover-letter-generator/",
+      "primary": false
     }
   ],
   "sections": [

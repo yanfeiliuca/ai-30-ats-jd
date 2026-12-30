@@ -11,7 +11,10 @@ export default function AboutPage({content, config, route}: NativeRouteProps) {
   return <>
     <SiteHeader config={config} route={route}/>
     <main id="main" className="notes inner">
-      <Section title={content.h1} level={1} band>{paragraphs(content.heroText)}</Section>
+      <Section title={content.h1} level={1} band>
+        {paragraphs(content.heroText)}
+        <small>最后更新：<time dateTime={route.lastModified}>{route.lastModified}</time></small>
+      </Section>
       {content.sections.map((section, i) => (
         <Section key={section.id} id={section.id} title={section.title} band={i % 2 === 1}>
           {paragraphs(section.body)}

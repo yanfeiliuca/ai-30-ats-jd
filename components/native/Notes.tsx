@@ -17,7 +17,7 @@ export function Notes({content,updated,home=false}:{content:PageContent;home?:bo
       {home && s.id==='letter-shape' && <figure className="ss-figure">
        <img src="/images/paragraphs.png" width="480" height="110" alt="开头和结尾短，中间经历展开较长"/>
       </figure>}
-      {home && (s.steps?.length || s.id==='limits') ? (
+      {(home && (s.steps?.length || s.id==='limits')) || (!home && s.id==='result-items') ? (
        <div className="ss-scroll"><table aria-label={s.title}><tbody>
         {points.map((point,j)=><tr key={j}>
          <th scope="row">{s.steps?.length ? `${j+1}. ` : null}{point.title}</th>

@@ -72,6 +72,6 @@ export default function Desk({id,d}:{id:'match'|'letter';d:Labels}){
  {!stored&&<div className="extras"><button type="button" className="quiet" onClick={()=>{setJd('');setCv('');notify('');validate('');setResult(null);change('idle');first.current?.focus()}}>{d.reset}</button><a href="/contact/">{d.feedback}</a></div>}
  </div>}
  </ToolFrame></div>
- {!stored&&<section className="demo" data-shipsite-sample="true"><div><h2>{d.sample}</h2><p>{d.demoJd}</p>{!letter&&<p>{d.demoCv}</p>}<button type="button" disabled={busy} className="quiet" onClick={restore}>{d.try}</button></div><div className="sheet"><h3>{letter?d.demoLetter:d.matchSample}</h3>{letter?<p>{sample.text}</p>:<Gaps shown={d.demoJd} terms={sample.terms} d={d}/>}</div></section>}
+ {!stored&&<section className="demo" data-shipsite-sample="true"><div><h2>{d.sample}</h2><p>{d.demoJd}</p>{!letter&&<p>{d.demoCv}</p>}<button type="button" disabled={busy} className="quiet" onClick={restore}>{d.try}</button></div><div className="sheet"><h3>{letter?d.demoLetter:d.matchSample}</h3>{letter?sample.text.split('\n\n').map((paragraph,index)=><p key={index}>{paragraph}</p>):<Gaps shown={d.demoJd} terms={sample.terms} d={d}/>}</div></section>}
  </>
 }

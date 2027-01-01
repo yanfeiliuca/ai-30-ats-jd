@@ -26,10 +26,11 @@ export default function ComparisonPage({content, config, route}: NativeRouteProp
           <div key={item.title}><dt><strong>{item.title}</strong></dt><dd>{rich(item.body)}</dd></div>
         ))}</dl>
       </Section>
-      <Section id={gaps.id} title={gaps.title} band aside={<div>{gaps.items?.map(item => (
-        <p key={item.title}><strong>{item.title}</strong><br/>{item.body}</p>
-      ))}</div>}>
+      <Section id={gaps.id} title={gaps.title} band>
         <p>{gaps.body}</p>
+        {gaps.items?.map(item => (
+          <p key={item.title}><strong>{item.title}</strong><br/>{item.body}</p>
+        ))}
         {keyword && <a className="ss-secondary" href={keyword.path}>{keyword.navLabel}</a>}
       </Section>
       <Section id={refinement.id} title={refinement.title} aside={<div>{refinement.items?.map(item => (

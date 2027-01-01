@@ -18,6 +18,12 @@ export default function AboutPage({content, config, route}: NativeRouteProps) {
       {content.sections.map((section, i) => (
         <Section key={section.id} id={section.id} title={section.title} band={i % 2 === 1}>
           {paragraphs(section.body)}
+          {section.items?.map(item => (
+            <div key={item.title}>
+              <h3>{item.title}</h3>
+              {paragraphs(item.body)}
+            </div>
+          ))}
         </Section>
       ))}
     </main>

@@ -29,6 +29,7 @@ export function Notes({content,updated,home=false}:{content:PageContent;home?:bo
       ) : entries.length ? (
        <List>{points.map((a,j)=><li key={j}><strong>{a.title}</strong><p>{a.text}</p></li>)}</List>
       ) : null}
+      {home && s.id==='letter-shape' && <a href="/new-page/">求职信模板：复制空白信稿</a>}
      </Section>
     );
    });

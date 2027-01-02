@@ -38,7 +38,7 @@ export default function ComparisonPage({content, config, route}: NativeRouteProp
       ))}</div>}>
         <p>{refinement.body}</p>
       </Section>
-      <Section id={letter.id} title={letter.title} band>{paragraphs(letter.body)}</Section>
+      <Section id={letter.id} title={letter.title} band>{paragraphs(letter.body)}<a href="/new-page/">复制可填写的中文求职信模板</a></Section>
       <Section title={chrome.faq}><Faq items={content.faq ?? []}/></Section>
       <Closing id={closing.id} title={closing.title} action={rich(closing.body, 'ss-primary')}/>
     </main>

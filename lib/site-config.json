@@ -240,6 +240,17 @@
       "lastModified": "2026-12-26"
     },
     {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "title": "中文求职信模板：可复制的空白信稿与数据分析师范文",
+      "description": "直接编辑或复制完整中文求职信模板，对照数据分析师的招聘原句和个人经历填写每一处空格。用核对清单检查技能、成果数字和单位，删去没有证据的表述。",
+      "index": true,
+      "navLabel": "中文求职信模板",
+      "canonical": "/new-page/"
+    },
+    {
       "path": "/vs-chatgpt/",
       "contentKey": "vs-chatgpt",
       "role": "compare",
@@ -784,6 +795,10 @@
         {
           "label": "关键词匹配",
           "href": "/keyword-match/"
+        },
+        {
+          "label": "中文求职信模板",
+          "href": "/new-page/"
         },
         {
           "label": "与 ChatGPT 对比",
